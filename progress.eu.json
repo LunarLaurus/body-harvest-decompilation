@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28T09:39:30Z",
+  "generated": "2026-11-29T09:42:05Z",
   "commit": "292ce8a5",
   "commit_timestamp": "2026-11-28T07:33:55+13:00",
   "version": "eu",
@@ -982,6 +982,13 @@
     },
     {
       "date": "2026-11-22",
+      "commit": "d938f41",
+      "matched": 2717,
+      "non_matching": 4,
+      "total": 2721
+    },
+    {
+      "date": "2026-11-29",
       "commit": "d938f41",
       "matched": 2717,
       "non_matching": 4,
