@@ -1235,10 +1235,10 @@ void func_8009811C_A70CC(void)
             {
               sp2C8 = proposed.y;
               cameraBounds = &D_8013D2D0_14C280.entries[((currentLevel * 5) + D_8014ED30) - 5];
-              temp_t3 = cameraBounds->unk0;
-              var_t3 = cameraBounds->unk4;
-              var_t3 += temp_t3;
-              temp_v0 = ((MIN(var_t3, temp_t3) <= temp_f2) && (temp_f2 <= MAX(var_t3, temp_t3))) ? (1) : (0);
+              var_t3 = cameraBounds->unk0;
+              temp_t3 = cameraBounds->unk4;
+              temp_t3 += var_t3;
+              temp_v0 = ((MIN(temp_t3, var_t3) <= temp_f2) && (temp_f2 <= MAX(temp_t3, var_t3))) ? (1) : (0);
               if (temp_v0)
               {
                 var_t4 = cameraBounds->unk2;
@@ -1246,7 +1246,7 @@ void func_8009811C_A70CC(void)
                 temp_v0 = ((MIN(var_t4, var_t0) <= activeCamera->targetY) && (activeCamera->targetY <= MAX(var_t4, var_t0))) ? (1) : (0);
                 if (temp_v0)
                 {
-                  temp_v0 = ((MIN(var_t3, temp_t3) <= proposed.x) && (proposed.x <= MAX(var_t3, temp_t3))) ? (1) : (0);
+                  temp_v0 = ((MIN(temp_t3, var_t3) <= proposed.x) && (proposed.x <= MAX(temp_t3, var_t3))) ? (1) : (0);
                   if (temp_v0)
                   {
                     activeCamera->targetX = proposed.x;
@@ -1293,13 +1293,13 @@ void func_8009811C_A70CC(void)
         }
         if (activeCamera == (&overviewCamera))
         {
-          var_t3 = activeCamera->distance;
-          activeCamera->distance = MAX(0x78, MIN(0x352, var_t3));
+          sp2A0 = activeCamera->distance;
+          activeCamera->distance = MAX(0x78, MIN(0x352, sp2A0));
         }
         if (activeCamera == (&playerCamera))
         {
-          var_t3 = activeCamera->distance;
-          activeCamera->distance = MAX(0x50, MIN(0x12C, var_t3));
+          sp2A0 = activeCamera->distance;
+          activeCamera->distance = MAX(0x50, MIN(0x12C, sp2A0));
         }
         if ((isButtonNewlyPressed(0, 0x8000U) != 0) && (D_8014ED2C[0] != 2))
         {
