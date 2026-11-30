@@ -1446,7 +1446,7 @@ void func_8009811C_A70CC(void)
           Unk80146688 *candidate = var_t2;
           if (activeCamera->distance) {}
           if (activeCamera->yaw) {}
-          if (D_80052B34->unk0) {}
+          if (activeCamera->pitch) {}
           temp_t3 = (s32) (var_t2->unk0 - (activeCamera->targetX / 2));
           var_t4 = (s32) (var_t2->unk1 + (activeCamera->targetY / 2));
           temp_v1 = MAX(MAX(temp_t3, -temp_t3), MAX(var_t4, -var_t4));
