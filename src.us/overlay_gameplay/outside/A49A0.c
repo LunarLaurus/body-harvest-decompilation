@@ -1326,8 +1326,7 @@ void func_8009811C_A70CC(void)
           D_8014ED2E = 0;
           if (temp_v0 == 0)
           {
-            mapLock.bits = 1U;
-            cameraTransition->destination = &overviewCamera;
+            mapLock.bits = 1U; cameraTransition->destination = &overviewCamera;
             selectedZone = NULL;
             func_80018D14_19914();
             D_8014ED34 = 1;
