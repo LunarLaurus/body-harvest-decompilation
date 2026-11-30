@@ -1809,7 +1809,7 @@ void func_8009811C_A70CC(void)
         }
       }
       temp_v0 = activeCamera->distance;
-      temp_t3 = D_8014ED2C[0];
+      temp_a1 = D_8014ED2C[0];
       if (temp_v0 >= 0x12C)
       {
         D_8014ED28[0] = (D_8014ED28[0] < temp_f22) ? (0.0) : (D_8014ED28[0] - temp_f22);
@@ -1818,7 +1818,7 @@ void func_8009811C_A70CC(void)
       {
         D_8014ED28[0] = MIN(1, D_8014ED28[0] + temp_f22);
       }
-      if ((temp_t3 == 1) || (D_8014ED2D == 1))
+      if ((temp_a1 == 1) || (D_8014ED2D == 1))
       {
         if (activeCamera == (&playerCamera))
         {
@@ -1827,7 +1827,7 @@ void func_8009811C_A70CC(void)
         else
           if (activeCamera == (&interpolatedCamera))
         {
-          if (temp_t3 == 1)
+          if (temp_a1 == 1)
           {
             if (D_8014ED2E >= 0x2001)
             {
