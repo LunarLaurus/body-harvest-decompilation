@@ -1414,8 +1414,7 @@ void func_8009811C_A70CC(void)
       var_a1 = 8;
       while (var_a1--)
       {
-        var_s0_4 = (AlienInstance *) &((u16 (*)[8192])D_8006AA6C)[var_a1][var_t0 * 1024];
-        var_s0_4 = (AlienInstance *) &((u16 *) var_s0_4)[temp_v1 * 4];
+        var_s0_4 = (AlienInstance *) &((u16 *) &((u16 (*)[8192])D_8006AA6C)[var_a1][var_t0 * 1024])[temp_v1 * 4];
         ((u16 *) var_s0_4)[0] |= 0x7800;
         ((u16 *) var_s0_4)[1] |= 0x7800;
         var_s0_4 = (AlienInstance *) &((u16 *) var_s0_4)[3];
