@@ -1517,7 +1517,7 @@ void func_8009811C_A70CC(void)
         }
       }
       else
-        if ((D_8013D528_14C4D8 != 0) && ((D_8014ED1C > 0.0f) || (D_8014ED2C[0] == 1)))
+        if ((D_8013D528_14C4D8 != 0) && ((D_8014ED1C > 0.0f) || ((temp_a1 = D_8014ED2C[0]) == 1)))
       {
         switch (D_8013D528_14C4D8->unk3)
         {
@@ -1535,7 +1535,8 @@ void func_8009811C_A70CC(void)
 
         }
 
-        if (D_8014ED2C[0] == 1)
+        temp_a1 = D_8014ED2C[0];
+        if (temp_a1 == 1)
         {
           drawText(D_80142450_151400, 0xFF);
         }
