@@ -1619,6 +1619,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34++;
 
 	D_8005BB34->v.ob[0] = arg1[0] + wideX + initialProjectionX;
+	temp_f8 = (s32)(s64)sp116;
 	D_8005BB34->v.ob[1] = arg1[1];
 	D_8005BB34->v.ob[2] = arg1[2] + temp_f6_3 + temp_f10;
 	D_8005BB34->v.flag = 0;
@@ -1736,6 +1737,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 		D_8005BB34->v.ob[1] = (s32)((f32)arg1[1] - temp_f12);
 		D_8005BB34->v.ob[2] = arg1[2] - temp_f10;
 		D_8005BB34->v.flag = 0;
+		if (1) {
 		D_8005BB34->v.tc[0] = 0;
 		D_8005BB34->v.tc[1] = 0;
 		D_8005BB34->v.cn[0] = sp114;
@@ -1779,6 +1781,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 		D_8005BB34->v.tc[1] = 0x258;
 		D_8005BB34->v.cn[0] = sp114;
 		D_8005BB34->v.cn[1] = sp112;
+		}
 		D_8005BB34->v.cn[2] = sp110;
 		D_8005BB34->v.cn[3] = 0xFF;
 		D_8005BB34++;
