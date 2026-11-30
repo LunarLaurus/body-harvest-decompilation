@@ -956,7 +956,7 @@ void func_8009811C_A70CC(void)
   static f32 P_ED28;
   static u8 P_ED2C;
   static u8 P_ED2D;
-  static s16 P_ED2E;
+  static s16 D_8014ED2E;
   static s16 P_ED30;
   static s16 D_8014ED32;
   static s32 D_8014ED34;
@@ -1086,8 +1086,6 @@ void func_8009811C_A70CC(void)
   }
 
   D_8014ED0C = 0.0f;
-  if (0x3FFF == D_8014ED38) {}
-  if (D_8014ED38) {}
   temp_f0 = overviewCamera.distance;
   D_8014ED10 = overviewCamera.targetY - temp_f0;
   D_8014ED14 = temp_f0 + overviewCamera.targetZ;
@@ -1144,12 +1142,10 @@ void func_8009811C_A70CC(void)
       if (activeCamera == (&interpolatedCamera))
       {
         s16 sine;
-        temp_a2_2 = D_8014ED2E;
-        sine = sins(temp_a2_2);
+        sine = sins(D_8014ED2E);
         nextCamera = cameraTransition->destination;
         func_80097CB4_A6C64(cameraTransition->source, nextCamera, &interpolatedCamera, ((f32) sine) / 32768.0);
-        temp_a2_2 = D_8014ED2E;
-        if ((temp_a2_2 += 0x200) >= 0x3FFF)
+        if ((D_8014ED2E += 0x200) >= 0x3FFF)
         {
           activeCamera = nextCamera;
           if (nextCamera == (&overviewCamera))
@@ -1157,27 +1153,17 @@ void func_8009811C_A70CC(void)
             mapLock.state = 0;
           }
         }
-        if (3 == D_8014ED2C) {}
         temp_v0 = D_8014ED2C;
         if (temp_v0 == 3)
         {
-          temp_a1 = (((f32) temp_a2_2) / 16384) * 500.0;
-          if (temp_a1 < 0)
-          {
-          }
-          D_8014ED2E = temp_a2_2;
+          temp_a1 = (((f32) D_8014ED2E) / 16384) * 500.0;
           func_80014208_14E08(D_8014ED38, temp_a1, 0x40);
         }
         else
         {
-          D_8014ED2E = temp_a2_2;
           if (temp_v0 == 1)
           {
-            temp_a1 = (1.0 - (((f32) temp_a2_2) / 16384)) * 500.0;
-            if (temp_a1 < 0)
-            {
-            }
-            D_8014ED2E_Write = temp_a2_2;
+            temp_a1 = (1.0 - (((f32) D_8014ED2E) / 16384)) * 500.0;
             func_80014208_14E08(D_8014ED38, temp_a1, 0x40);
           }
         }
@@ -1850,11 +1836,9 @@ void func_8009811C_A70CC(void)
         {
           if (temp_t3 == 1)
           {
-            temp_a2_2 = D_8014ED2E;
-            if (temp_a2_2 >= 0x2001)
+            if (D_8014ED2E >= 0x2001)
             {
-              sp2B8 = ((f32) (temp_a2_2 - 0x2000)) / 8192;
-              D_8014ED2E = temp_a2_2;
+              sp2B8 = ((f32) (D_8014ED2E - 0x2000)) / 8192;
             }
             else
             {
@@ -1862,10 +1846,9 @@ void func_8009811C_A70CC(void)
             }
           }
           else
-            if ((temp_a2_2 = D_8014ED2E) < 0x2000)
+            if (D_8014ED2E < 0x2000)
           {
-            sp2B8 = ((f32) (0x2000 - temp_a2_2)) / 8192;
-            D_8014ED2E = temp_a2_2;
+            sp2B8 = ((f32) (0x2000 - D_8014ED2E)) / 8192;
           }
           else
           {
