@@ -1394,13 +1394,13 @@ void func_8009811C_A70CC(void)
     }
     func_80095BD4_A4B84(D_8005BB48[D_80031B84_32784], 0x28U, 0xFU, 0x1AU);
     func_80097E1C_A6DCC(activeCamera);
-    var_s1 = revealFrame;
-    if (var_s1 >= 0x10)
+    var_a1 = revealFrame;
+    if (var_a1 >= 0x10)
     {
-      if (var_s1 < 0x20)
+      if (var_a1 < 0x20)
       {
-        var_s1 -= 0x10;
-        temp_v1 = var_s1 << 4;
+        var_a1 -= 0x10;
+        temp_v1 = var_a1 << 4;
         D_80052B50.unk0 = temp_v1;
         D_80052B50.unk2 = temp_v1;
         D_80052B50.unk4 = temp_v1;
