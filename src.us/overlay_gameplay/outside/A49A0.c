@@ -151,12 +151,6 @@ u16 D_8013D50C_14C4BC = 0;
 s16 D_8013D510_14C4C0 = 0x0000;
 Unk80052B40 D_8013D514_14C4C4 = { 0, 0, 0x4000 };
 Unk80052B40 D_8013D51C_14C4CC = { 8, 8, 8 };
-Unk80146688 *D_8013D524_14C4D4 = NULL;
-Unk80146688 *D_8013D528_14C4D8 = NULL;
-u32 D_8013D52C_14C4DC = 0xFFFFFFFF;
-u32 D_8013D530_14C4E0 = 0xFFFFFFFF;
-s16 D_8013D534_14C4E4 = 0;
-u32 D_8013D538_14C4E8[2] = { 0x00000000, 0x00000000 };
 
 const char D_801423B0_151360[] = "Frontend";
 const char D_801423BC_15136C[] = "Greece";
@@ -956,7 +950,7 @@ void func_8009811C_A70CC(void)
   f32 temp_f0;
   f32 temp_f2;
   static f32 P_ED18;
-  static f32 P_ED1C;
+  static f32 D_8014ED1C;
   static f32 D_8014ED20;
   static f32 D_8014ED24;
   static f32 P_ED28;
@@ -967,6 +961,12 @@ void func_8009811C_A70CC(void)
   static s16 D_8014ED32;
   static s32 D_8014ED34;
   static s16 P_ED38;
+  static Unk80146688 *D_8013D524_14C4D4 = NULL;
+  static Unk80146688 *D_8013D528_14C4D8 = NULL;
+  static u32 D_8013D52C_14C4DC = 0xFFFFFFFF;
+  static u32 D_8013D530_14C4E0 = 0xFFFFFFFF;
+  static s16 D_8013D534_14C4E4 = 0;
+  static u32 D_8013D538_14C4E8[2] = { 0x00000000, 0x00000000 };
   OrbitCam overviewCamera;
   OrbitCam playerCamera;
   OrbitCam stageMarkerCamera;
@@ -1538,7 +1538,7 @@ void func_8009811C_A70CC(void)
       else
         if ((D_8013D528_14C4D8 != 0) && ((D_8014ED1C > 0.0f) || (D_8014ED2C == 1)))
       {
-        switch (D_8013D528_14C4D8_Color->unk3)
+        switch (D_8013D528_14C4D8->unk3)
         {
           case 0:
             drawText(D_80142444_1513F4, 0xFF, 0xFF, 0);
@@ -1633,7 +1633,7 @@ void func_8009811C_A70CC(void)
         {
           temp_f0_3 = D_8014ED1C;
           D_8014ED1C = (temp_f22 < temp_f0_3) ? (temp_f0_3 - temp_f22) : (0.0);
-          switch (D_8013D528_14C4D8_Color->unk3)
+          switch (D_8013D528_14C4D8->unk3)
           {
             case 0:
               gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0x00, 0x96);
@@ -1649,8 +1649,7 @@ void func_8009811C_A70CC(void)
 
           }
 
-          var_t3 = D_8013D528_14C4D8_Label->unk0 * 256;
-          func_800966EC_A569C(NULL, var_t3, (s16) (D_8013D528_14C4D8_Label->unk1 * 256), D_8013D528_14C4D8_Label->unk2 * D_8014ED1C, 1);
+          func_800966EC_A569C(NULL, D_8013D528_14C4D8->unk0 * 256, D_8013D528_14C4D8->unk1 * 256, D_8013D528_14C4D8->unk2 * D_8014ED1C, 1);
         }
       }
     }
@@ -1692,7 +1691,7 @@ void func_8009811C_A70CC(void)
         gDPSetAlphaCompare(D_8005BB2C++, G_AC_NONE);
         temp_t3 = D_8014D50A;
         var_t4 = D_8014D509;
-        D_8013D534_14C4E4_Update = D_8013D534_14C4E4 + 0x800;
+        D_8013D534_14C4E4 = D_8013D534_14C4E4 + 0x800;
         if (var_t4 < temp_t3)
         {
           do
@@ -1824,7 +1823,7 @@ void func_8009811C_A70CC(void)
           vec2DC.unk0 = temp_v1;
           func_800039D0_45D0(NULL, NULL, &vec2DC, D_8005BB38);
           gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
-          func_80097B74_A6B24(D_8013D52E_14C4DE, (s32) ((vehicleInstances[D_8013D52C_14C4DC].unk0 >> 5) / D_8014ED24), (s32) ((-(vehicleInstances[D_8013D52C_14C4DC].unk4 >> 5)) / D_8014ED24), 0, 0x4000 - vehicleInstances[D_8013D52C_14C4DC].unk6);
+          func_80097B74_A6B24(((s16 *) &D_8013D52C_14C4DC)[1], (s32) ((vehicleInstances[D_8013D52C_14C4DC].unk0 >> 5) / D_8014ED24), (s32) ((-(vehicleInstances[D_8013D52C_14C4DC].unk4 >> 5)) / D_8014ED24), 0, 0x4000 - vehicleInstances[D_8013D52C_14C4DC].unk6);
           func_80097E1C_A6DCC(activeCamera);
         }
       }
@@ -1996,9 +1995,9 @@ void func_8009811C_A70CC(void)
         {
           if ((temp_v1 < temp_t3) || (temp_t3 == 0))
           {
-            temp_v1 = ((s32) ((1.0 - D_8014ED1C_Label) * ((f32) (temp_t3 - temp_v1)))) + temp_v1;
+            temp_v1 = ((s32) ((1.0 - D_8014ED1C) * ((f32) (temp_t3 - temp_v1)))) + temp_v1;
           }
-          if ((D_8013D528_14C4D8_Label != 0) && (temp_v1 > 0))
+          if ((D_8013D528_14C4D8 != 0) && (temp_v1 > 0))
           {
             var_a1 = temp_v1 >> 1;
             if (!D_80142458_151408 && !D_80142458_151408 && !D_80142458_151408) {}
