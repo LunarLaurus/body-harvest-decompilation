@@ -1654,13 +1654,13 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	temp_v0 = (s16)temp_f6;
 	D_8005BB34++;
 	temp_f6 = (s32)(direction.components[0] * var_f2);
+	D_8005BB34->v.flag = 0;
 	temp_f8 = (s32)(direction.vector.y * var_f16);
 	temp_f6 = (s16)temp_v0;
 	temp_f10 = (s32)(direction.vector.z * var_f2);
 	D_8005BB34->v.ob[0] = new_var[0] + (initialProjectionX = (s16)rawWidth) + (temp_v0 * 3);
 	D_8005BB34->v.ob[1] = new_var[1] + temp_f8;
 	D_8005BB34->v.ob[2] = new_var[2] + (temp_f6_3 = (s16)(s32)(var_f16 * (f32)((f64)(f32)temp_v0_2 / 32768.0))) + (s32)((u32)temp_f10 * 3);
-	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x240;
 	D_8005BB34->v.tc[1] = 0x258;
 	D_8005BB34->v.cn[0] = sp114;
