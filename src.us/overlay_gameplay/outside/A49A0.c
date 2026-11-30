@@ -1317,7 +1317,7 @@ void func_8009811C_A70CC(void)
           }
           func_800153D8_15FD8(0xC3);
           interpolatedCamera.distance = activeCamera->distance;
-          temp_v0 = D_8014ED2C[0];
+          temp_a1 = D_8014ED2C[0];
           interpolatedCamera.yaw = activeCamera->yaw;
           interpolatedCamera.pitch = activeCamera->pitch;
           interpolatedCamera.targetX = activeCamera->targetX;
@@ -1326,7 +1326,7 @@ void func_8009811C_A70CC(void)
           cameraTransition->source = activeCamera;
           activeCamera = &interpolatedCamera;
           D_8014ED2E = 0;
-          if (temp_v0 == 0)
+          if (temp_a1 == 0)
           {
             mapLock.bits = 1U; cameraTransition->destination = &overviewCamera;
             selectedZone = NULL;
@@ -1336,7 +1336,7 @@ void func_8009811C_A70CC(void)
             D_8004802C = 0;
           }
           else
-            if (temp_v0 == 1)
+            if (temp_a1 == 1)
           {
             cameraTransition->destination = &playerCamera;
             func_80018D14_19914();
