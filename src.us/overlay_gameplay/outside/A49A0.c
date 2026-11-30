@@ -953,14 +953,14 @@ void func_8009811C_A70CC(void)
   static f32 P_ED1C;
   static f32 D_8014ED20;
   static f32 D_8014ED24;
-  static f32 P_ED28;
+  static f32 D_8014ED28;
   static u8 P_ED2C;
   static u8 P_ED2D;
   static s16 D_8014ED2E;
   static s16 P_ED30;
   static s16 D_8014ED32;
   static s32 D_8014ED34;
-  static s16 P_ED38;
+  static s16 D_8014ED38;
   static Unk80146688 *D_8013D524_14C4D4 = NULL;
   static Unk80146688 *D_8013D528_14C4D8 = NULL;
   static u32 D_8013D52C_14C4DC = 0xFFFFFFFF;
@@ -1817,8 +1817,7 @@ void func_8009811C_A70CC(void)
       temp_t3 = D_8014ED2C;
       if (temp_v0 >= 0x12C)
       {
-        temp_f0_3 = D_8014ED28;
-        D_8014ED28 = (temp_f0_3 < temp_f22) ? (0.0) : (temp_f0_3 - temp_f22);
+        D_8014ED28 = (D_8014ED28 < temp_f22) ? (0.0) : (D_8014ED28 - temp_f22);
       }
       if (temp_v0 < 0x12C)
       {
