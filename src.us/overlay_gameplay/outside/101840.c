@@ -1506,7 +1506,6 @@ void func_800F554C_1044FC(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
 }
 void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	Vec3fComponents direction;
-	s32 *new_var;
 	f32 temp_f14;
 	s32 wideX;
 	s32 angle;
@@ -1530,6 +1529,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	u8 temp_ra;
 	union { s16 value; volatile s16 ordered; } middleG;
 	union { s16 values[4]; struct { s16 pad[3]; volatile s16 b; } ordered; } tailColors;
+	s32 *new_var;
 	s32 temp_v0;
 	s16 temp_f6_3;
 	s16 initialProjectionX;
