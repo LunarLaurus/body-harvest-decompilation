@@ -1241,9 +1241,9 @@ void func_8009811C_A70CC(void)
               temp_v0 = ((MIN(temp_t3, var_t3) <= temp_f2) && (temp_f2 <= MAX(temp_t3, var_t3))) ? (1) : (0);
               if (temp_v0)
               {
-                var_t4 = cameraBounds->unk2;
-                var_t0 = var_t4 + cameraBounds->unk6;
-                temp_v0 = ((MIN(var_t4, var_t0) <= activeCamera->targetY) && (activeCamera->targetY <= MAX(var_t4, var_t0))) ? (1) : (0);
+                temp_v1 = cameraBounds->unk2;
+                var_t0 = temp_v1 + cameraBounds->unk6;
+                temp_v0 = ((MIN(temp_v1, var_t0) <= activeCamera->targetY) && (activeCamera->targetY <= MAX(temp_v1, var_t0))) ? (1) : (0);
                 if (temp_v0)
                 {
                   temp_v0 = ((MIN(temp_t3, var_t3) <= proposed.x) && (proposed.x <= MAX(temp_t3, var_t3))) ? (1) : (0);
@@ -1251,10 +1251,10 @@ void func_8009811C_A70CC(void)
                   {
                     activeCamera->targetX = proposed.x;
                     var_t0 = cameraBounds->unk6;
-                    var_t4 = cameraBounds->unk2;
-                    var_t0 = var_t4 + var_t0;
+                    temp_v1 = cameraBounds->unk2;
+                    var_t0 = temp_v1 + var_t0;
                   }
-                  temp_v0 = ((MIN(var_t4, var_t0) <= sp2C8) && (sp2C8 <= MAX(var_t4, var_t0))) ? (1) : (0);
+                  temp_v0 = ((MIN(temp_v1, var_t0) <= sp2C8) && (sp2C8 <= MAX(temp_v1, var_t0))) ? (1) : (0);
                   if (temp_v0)
                   {
                     activeCamera->targetY = sp2C8;
