@@ -1557,7 +1557,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	sp11A = D_8013FCD4_14EC84[currentLevel + 9][0].r;
 	sp118 = D_8013FCD4_14EC84[currentLevel + 9][0].g;
 	sp116 = D_8013FCD4_14EC84[currentLevel + 9][0].b;
-	sp114 = ((sp11A - 0x82) < (angle * 0)) ? (0) : (sp11A - 0x82);
+	sp114 = (sp11A - 0x82 < 0) ? 0 : sp11A - 0x82;
 	delta = sp118 - 0x82;
 	sp112 = (delta < 0) ? 0 : delta;
 	delta = sp116 - 0x82;
@@ -1581,8 +1581,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
-	rawWidth = (wideX = (s16) (rawWidth = (s32) (((f32) (((f64) var_f16) * 1.2)) * temp_f14)));
-	D_8005BB34->v.ob[0] = (arg0[0] + rawWidth) + initialProjectionX;
+	D_8005BB34->v.ob[0] = arg0[0] + (wideX = (s16)(rawWidth = (s32)((f32)((f64)var_f16 * 1.2) * temp_f14))) + initialProjectionX;
 	D_8005BB34->v.ob[1] = arg0[1];
 	D_8005BB34->v.ob[2] = arg0[2] + (temp_f6_3 = (s32)((f32)((f64)var_f16 * 1.2) * (f32)((f64)(f32)temp_v0_2 / 32768.0))) + temp_f10;
 	D_8005BB34->v.flag = 0;
@@ -1677,7 +1676,6 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34++;
 
 	D_8005BB34->v.ob[0] = arg1[0] + temp_f6 * 4;
-	angle = (s32) ((s64) sp118);
 	D_8005BB34->v.ob[1] = arg1[1] + temp_f8 * 4 + 5;
 	D_8005BB34->v.ob[2] = arg1[2] + temp_f10 * 4;
 	D_8005BB34->v.flag = 0;
@@ -1685,7 +1683,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34->v.tc[1] = 0;
 	D_8005BB34->v.cn[0] = sp11A;
 	D_8005BB34->v.cn[1] = (angle = (s32)(s64)sp118);
-	D_8005BB34->v.cn[2] = (((((((((((temp_f8 = (s32) ((s64) sp116)) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF;
+	D_8005BB34->v.cn[2] = (temp_f8 = (s32)(s64)sp116);
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
