@@ -1614,7 +1614,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x180;
 	D_8005BB34->v.tc[1] = 0x480;
-	D_8005BB34->v.cn[0] = (s32)((s64)tailColors.values[2] & 0xFF);
+	D_8005BB34->v.cn[0] = (s32)(tailColors.values[2] & 0xFF);
 	D_8005BB34->v.cn[1] = tailColors.values[1];
 	D_8005BB34->v.cn[2] = tailColors.values[0];
 	D_8005BB34->v.cn[3] = 0xFF;
@@ -1652,7 +1652,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34++;
 	temp_f6 = (s32)(direction.components[0] * var_f2);
 	temp_v0 = (s16)temp_f6;
-	temp_f6 = (s16)(s64)temp_v0;
+	temp_f6 = (s16)temp_v0;
 	temp_f8 = (s32)(direction.vector.y * var_f16);
 	temp_f10 = (s32)(direction.vector.z * var_f2);
 	D_8005BB34->v.ob[0] = new_var[0] + (initialProjectionX = (s16)rawWidth) + (temp_v0 * 3);
@@ -1805,7 +1805,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34->v.tc[1] = 0;
 	D_8005BB34->v.cn[0] = sp11A;
 	D_8005BB34->v.cn[1] = angle;
-	D_8005BB34->v.cn[2] = (s32)((s64)(temp_f8) & 0xFF);
+	D_8005BB34->v.cn[2] = (s32)(temp_f8 & 0xFF);
 	D_8005BB34->v.cn[3] = 0xFF;
 	D_8005BB34++;
 
