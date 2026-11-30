@@ -1236,8 +1236,7 @@ void func_8009811C_A70CC(void)
               sp2C8 = proposed.y;
               cameraBounds = &D_8013D2D0_14C280.entries[((currentLevel * 5) + D_8014ED30) - 5];
               var_t3 = cameraBounds->unk0;
-              temp_t3 = cameraBounds->unk4;
-              temp_t3 += var_t3;
+              temp_t3 = var_t3 + cameraBounds->unk4;
               temp_v0 = ((MIN(temp_t3, var_t3) <= temp_f2) && (temp_f2 <= MAX(temp_t3, var_t3))) ? (1) : (0);
               if (temp_v0)
               {
