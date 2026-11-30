@@ -1757,7 +1757,9 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
     D_8005BB34->v.tc[0] = 0x240;
     D_8005BB34->v.tc[1] = 0x258;
     D_8005BB34->v.cn[0] = sp114;
- if (0) { }
+    if (0)
+    {
+    }
     D_8005BB34->v.cn[1] = sp112;
     D_8005BB34->v.cn[2] = sp110;
     D_8005BB34->v.cn[3] = 0xFF;
@@ -1845,6 +1847,9 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   gSP1Triangle(D_8005BB2C++, 0, 3, 5, 0);
   gSP1Triangle(D_8005BB2C++, 0, 5, 2, 0);
   gDPLoadTextureBlock(D_8005BB2C++, D_1014080, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 16, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+  if ((!direction.vector.x) && (!direction.vector.x))
+  {
+  }
   gDPPipeSync(D_8005BB2C++);
   gSP1Triangle(D_8005BB2C++, 18, 6, 8, 0);
   gSP1Triangle(D_8005BB2C++, 18, 8, 7, 0);
