@@ -950,7 +950,7 @@ void func_8009811C_A70CC(void)
   f32 temp_f0;
   f32 temp_f2;
   static f32 P_ED18;
-  static f32 D_8014ED1C;
+  static f32 P_ED1C;
   static f32 D_8014ED20;
   static f32 D_8014ED24;
   static f32 P_ED28;
@@ -1809,7 +1809,7 @@ void func_8009811C_A70CC(void)
           vec2DC.unk0 = temp_v1;
           func_800039D0_45D0(NULL, NULL, &vec2DC, D_8005BB38);
           gSPMatrix(D_8005BB2C++, ((u32) (D_8005BB38++)) & 0x1FFFFFFF, (G_MTX_NOPUSH | G_MTX_MUL) | G_MTX_PROJECTION);
-          func_80097B74_A6B24(((s16 *) &D_8013D52C_14C4DC)[1], (s32) ((vehicleInstances[D_8013D52C_14C4DC].unk0 >> 5) / D_8014ED24), (s32) ((-(vehicleInstances[D_8013D52C_14C4DC].unk4 >> 5)) / D_8014ED24), 0, 0x4000 - vehicleInstances[D_8013D52C_14C4DC].unk6);
+          func_80097B74_A6B24(D_8013D52C_14C4DC, (s32) ((vehicleInstances[D_8013D52C_14C4DC].unk0 >> 5) / D_8014ED24), (s32) ((-(vehicleInstances[D_8013D52C_14C4DC].unk4 >> 5)) / D_8014ED24), 0, 0x4000 - vehicleInstances[D_8013D52C_14C4DC].unk6);
           func_80097E1C_A6DCC(activeCamera);
         }
       }
@@ -1978,7 +1978,7 @@ void func_8009811C_A70CC(void)
         {
           if ((temp_v1 < temp_t3) || (temp_t3 == 0))
           {
-            temp_v1 = ((s32) ((1.0 - D_8014ED1C) * ((f32) (temp_t3 - temp_v1)))) + temp_v1;
+            temp_v1 = ((s32) ((1.0 - D_8014ED1C_Label) * ((f32) (temp_t3 - temp_v1)))) + temp_v1;
           }
           if ((D_8013D528_14C4D8 != 0) && (temp_v1 > 0))
           {
