@@ -1645,6 +1645,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34->v.cn[3] = 0xFF;
 
 	temp_f6_3 = (s16)rawWidth;
+	temp_f6 = (s32)(direction.components[0] * var_f2);
 	D_8005BB34++;
 	temp_f6 = (s32)(direction.components[0] * var_f2);
 	temp_v0 = (s16)temp_f6;
@@ -1681,6 +1682,9 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	D_8005BB34->v.flag = 0;
 	D_8005BB34->v.tc[0] = 0x240;
 	D_8005BB34->v.tc[1] = 0;
+	if (D_8005BB34)
+	{
+	}
 	D_8005BB34->v.cn[0] = sp11A;
 	D_8005BB34->v.cn[1] = (angle = (s32)(s64)sp118);
 	D_8005BB34->v.cn[2] = (temp_f8 = (s32)(s64)sp116);
