@@ -1164,7 +1164,6 @@ void func_8009811C_A70CC(void)
       }
       else
       {
-        f32 oldY;
         func_80015860_16460(D_8014ED38);
         if ((isButtonNewlyPressed(0, 0x20U) != 0) && (currentLevel < 5))
         {
@@ -1212,11 +1211,10 @@ void func_8009811C_A70CC(void)
             sp2C8 = ((f32) coss(activeCamera->yaw)) / 32768.0;
             temp_f0 = ((f32) sins(activeCamera->yaw)) / 32768.0;
             temp_f2 = activeCamera->targetX;
-            oldY = activeCamera->targetY;
             var_a1 = D_8014ED2C;
             proposed.x = temp_f2 - ((temp_f0 * sp2C0) - (sp2C8 * sp2BC));
             var_f12 = (sp2C8 * sp2C0) - (temp_f0 * sp2BC);
-            proposed.y = oldY + var_f12;
+            proposed.y = activeCamera->targetY + var_f12;
             if (var_a1 == 0)
             {
               sp2C8 = proposed.y;
@@ -1239,7 +1237,7 @@ void func_8009811C_A70CC(void)
               {
                 var_t4 = cameraBounds->unk2;
                 var_t0 = var_t4 + cameraBounds->unk6;
-                temp_v0 = ((MIN(var_t4, var_t0) <= oldY) && (oldY <= MAX(var_t4, var_t0))) ? (1) : (0);
+                temp_v0 = ((MIN(var_t4, var_t0) <= activeCamera->targetY) && (activeCamera->targetY <= MAX(var_t4, var_t0))) ? (1) : (0);
                 if (temp_v0)
                 {
                   temp_v0 = ((MIN(var_t3, temp_t3) <= proposed.x) && (proposed.x <= MAX(var_t3, temp_t3))) ? (1) : (0);
@@ -1279,11 +1277,11 @@ void func_8009811C_A70CC(void)
         {
           activeCamera->targetX = 256.0f;
         }
-        if ((oldY = activeCamera->targetY) < (-256.0f))
+        if (activeCamera->targetY < (-256.0f))
         {
           activeCamera->targetY = -256.0f;
         }
-        if ((oldY = activeCamera->targetY) > 256.0f)
+        if (activeCamera->targetY > 256.0f)
         {
           activeCamera->targetY = 256.0f;
         }
@@ -1407,32 +1405,31 @@ void func_8009811C_A70CC(void)
     }
     if ((revealFrame >= 0x20) && (revealFrame < 0x61))
     {
-      u16 *row;
       var_s1 = revealFrame - 0x20;
       var_t0 = var_s1 >> 3;
       temp_v1 = var_s1 & 7;
       var_a1 = 8;
       while (var_a1--)
       {
-        row = &((u16 (*)[8192])D_8006AA6C)[var_a1][var_t0 * 1024];
-        row = &row[temp_v1 * 4];
-        row[0] |= 0x7800;
-        row[1] |= 0x7800;
-        row = &row[3];
-        row[-1] |= 0x7800;
-        row[0] |= 0x7800;
+        var_s0_4 = (AlienInstance *) &((u16 (*)[8192])D_8006AA6C)[var_a1][var_t0 * 1024];
+        var_s0_4 = (AlienInstance *) &((u16 *) var_s0_4)[temp_v1 * 4];
+        ((u16 *) var_s0_4)[0] |= 0x7800;
+        ((u16 *) var_s0_4)[1] |= 0x7800;
+        var_s0_4 = (AlienInstance *) &((u16 *) var_s0_4)[3];
+        ((u16 *) var_s0_4)[-1] |= 0x7800;
+        ((u16 *) var_s0_4)[0] |= 0x7800;
       }
 
       var_a1 = 8;
       while (var_a1--)
       {
-        row = &((u16 (*)[1024])D_8006AA6C)[var_a1][var_t0 * 8192];
-        row = &row[temp_v1 * (4 * 32)];
-        row[0] |= 0x7800;
-        row[32] |= 0x7800;
-        row = &row[3 * 32];
-        row[-32] |= 0x7800;
-        row[0] |= 0x7800;
+        var_s0_4 = (AlienInstance *) &((u16 (*)[1024])D_8006AA6C)[var_a1][var_t0 * 8192];
+        var_s0_4 = (AlienInstance *) &((u16 *) var_s0_4)[temp_v1 * (4 * 32)];
+        ((u16 *) var_s0_4)[0] |= 0x7800;
+        ((u16 *) var_s0_4)[32] |= 0x7800;
+        var_s0_4 = (AlienInstance *) &((u16 *) var_s0_4)[3 * 32];
+        ((u16 *) var_s0_4)[-32] |= 0x7800;
+        ((u16 *) var_s0_4)[0] |= 0x7800;
       }
 
     }
@@ -1447,6 +1444,9 @@ void func_8009811C_A70CC(void)
         do
         {
           Unk80146688 *candidate = var_t2;
+          if (activeCamera->distance) {}
+          if (activeCamera->yaw) {}
+          if (D_80052B34->unk0) {}
           temp_t3 = (s32) (var_t2->unk0 - (activeCamera->targetX / 2));
           var_t4 = (s32) (var_t2->unk1 + (activeCamera->targetY / 2));
           temp_v1 = MAX(MAX(temp_t3, -temp_t3), MAX(var_t4, -var_t4));
@@ -1656,13 +1656,12 @@ void func_8009811C_A70CC(void)
       {
         do
         {
-          const VehicleInstance *vehicle;
           temp_t3 = D_80158E80[var_s1];
           temp_t3 &= 0xFF;
-          vehicle = &vehicleInstances[temp_t3];
-          if ((D_80052B34 != vehicle) && ((currentLevel != LEVEL_GREECE) || (vehicle->unk1A != 0x12)))
+          var_s0_4 = (AlienInstance *) &vehicleInstances[temp_t3];
+          if ((D_80052B34 != ((VehicleInstance *) var_s0_4)) && ((currentLevel != LEVEL_GREECE) || (((VehicleInstance *) var_s0_4)->unk1A != 0x12)))
           {
-            func_80095D4C_A4CFC(vehicle->unk0, vehicle->unk4, 0xF, 0xE6, 0xF);
+            func_80095D4C_A4CFC(((VehicleInstance *) var_s0_4)->unk0, ((VehicleInstance *) var_s0_4)->unk4, 0xF, 0xE6, 0xF);
           }
         }
         while (var_s1--);
