@@ -1749,14 +1749,14 @@ void func_8009811C_A70CC(void)
         }
         while (var_s1 >= 2);
       }
-      temp_v0 = activeCamera->distance;
+      sp2A0 = activeCamera->distance;
       if (var_t0 != D_8013D530_14C4E0)
       {
         D_8013D52C_14C4DC = D_8013D530_14C4E0;
         D_8014ED24 = D_8014ED20;
         D_8014ED20 = 0.0f;
       }
-      if ((temp_v0 >= 0x12C) && (var_t0 != (-1)))
+      if ((sp2A0 >= 0x12C) && (var_t0 != (-1)))
       {
         D_8013D52C_14C4DC = var_t0;
         D_8014ED24 = D_8014ED20;
