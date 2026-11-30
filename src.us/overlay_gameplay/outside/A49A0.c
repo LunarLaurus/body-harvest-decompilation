@@ -1203,12 +1203,12 @@ void func_8009811C_A70CC(void)
         }
         if (currentControllerStates->button & 0x10)
         {
-          var_a1 = D_8014ED2C[0];
+          temp_a1 = D_8014ED2C[0];
         }
         else
         {
-          var_a1 = D_8014ED2C[0];
-          if ((var_a1 == 0) || (var_a1 == 2))
+          temp_a1 = D_8014ED2C[0];
+          if ((temp_a1 == 0) || (temp_a1 == 2))
           {
             sp2A0 = activeCamera->distance * 2;
             sp2C0 = (currentControllerStates->stick_x * sp2A0) / 4000.0;
@@ -1216,11 +1216,11 @@ void func_8009811C_A70CC(void)
             sp2C8 = ((f32) coss(activeCamera->yaw)) / 32768.0;
             temp_f0 = ((f32) sins(activeCamera->yaw)) / 32768.0;
             temp_f2 = activeCamera->targetX;
-            var_a1 = D_8014ED2C[0];
+            temp_a1 = D_8014ED2C[0];
             proposed.x = temp_f2 - ((temp_f0 * sp2C0) - (sp2C8 * sp2BC));
             var_f12 = (sp2C8 * sp2C0) - (temp_f0 * sp2BC);
             proposed.y = activeCamera->targetY + var_f12;
-            if (var_a1 == 0)
+            if (temp_a1 == 0)
             {
               sp2C8 = proposed.y;
               activeCamera->targetX = proposed.x;
@@ -1262,7 +1262,7 @@ void func_8009811C_A70CC(void)
             }
           }
         }
-        if ((var_a1 != 2) && (var_a1 != 3))
+        if ((temp_a1 != 2) && (temp_a1 != 3))
         {
           if (currentControllerStates->button & 8)
           {
@@ -1411,10 +1411,10 @@ void func_8009811C_A70CC(void)
       var_s1 = revealFrame - 0x20;
       var_t0 = var_s1 >> 3;
       temp_v1 = var_s1 & 7;
-      var_a1 = 8;
-      while (var_a1--)
+      var_t4 = 8;
+      while (var_t4--)
       {
-        var_s0_4 = (AlienInstance *) &((u16 *) &((u16 (*)[8192])D_8006AA6C)[var_a1][var_t0 * 1024])[temp_v1 * 4];
+        var_s0_4 = (AlienInstance *) &((u16 *) &((u16 (*)[8192])D_8006AA6C)[var_t4][var_t0 * 1024])[temp_v1 * 4];
         ((u16 *) var_s0_4)[0] |= 0x7800;
         ((u16 *) var_s0_4)[1] |= 0x7800;
         var_s0_4 = (AlienInstance *) &((u16 *) var_s0_4)[3];
