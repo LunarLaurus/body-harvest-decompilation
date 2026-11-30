@@ -1684,6 +1684,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3)
   D_8005BB34->v.ob[1] = (arg1[1] + (temp_f8 * 4)) + 5;
   D_8005BB34->v.ob[2] = arg1[2] + (temp_f10 * 4);
   D_8005BB34->v.flag = 0;
+  angle = (s32) ((s64) sp118);
   D_8005BB34->v.tc[0] = 0x240;
   D_8005BB34->v.tc[1] = 0;
   D_8005BB34->v.cn[0] = sp11A;
