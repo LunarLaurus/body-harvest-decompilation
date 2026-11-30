@@ -957,7 +957,7 @@ void func_8009811C_A70CC(void)
   static u8 D_8014ED2C[1];
   static u8 D_8014ED2D;
   static s16 D_8014ED2E;
-  static s16 P_ED30;
+  static s16 D_8014ED30;
   static s16 D_8014ED32;
   static s32 D_8014ED34;
   static s16 D_8014ED38;
@@ -1046,10 +1046,10 @@ void func_8009811C_A70CC(void)
   {
     if (cameraBounds->unk4 > 0)
     {
-      var_t3 = cameraBounds->unk0;
-      sp2A0 = (D_80052B34->unk0 >> 7) - var_t3;
+      var_t4 = cameraBounds->unk0;
+      sp2A0 = (D_80052B34->unk0 >> 7) - var_t4;
       temp_t3 = MIN(sp2A0, cameraBounds->unk4);
-      overviewCamera.targetX = ((temp_t3 < 0) ? (0) : (MIN(sp2A0, cameraBounds->unk4))) + var_t3;
+      overviewCamera.targetX = ((temp_t3 < 0) ? (0) : (MIN(sp2A0, cameraBounds->unk4))) + var_t4;
       overviewCamera.targetY = cameraBounds->unk2;
     }
     else
@@ -1181,7 +1181,7 @@ void func_8009811C_A70CC(void)
           interpolatedCamera.targetZ = activeCamera->targetZ;
           D_8014ED34 = 0;
           D_8014ED2D = D_8014ED2C[0];
-          D_8014ED30 = D_8014ED30_Select + 1;
+          D_8014ED30 = D_8014ED30 + 1;
           cameraTransition->source = activeCamera;
           activeCamera = &interpolatedCamera;
           selectedZone = NULL;
@@ -1189,7 +1189,7 @@ void func_8009811C_A70CC(void)
           D_8014ED2E = 0;
           func_800153D8_15FD8(0x3C);
           temp_a2_2 = D_8014ED30;
-          if ((temp_a2_2 == 5) || (D_8013D2A6_14C256[(temp_v0 = (currentLevel << 2) + currentLevel, (s32) (((u32) temp_v0 << 2) + (u32) temp_v0)) + (s32)((u32)temp_a2_2 * 5U)] == 0))
+          if ((temp_a2_2 == 5) || (D_8013D2D0_14C280.entries[((currentLevel * 5) + temp_a2_2) - 5].unk8 == 0))
           {
             D_8014ED30 = -1;
             cameraTransition->destination = &overviewCamera;
@@ -1197,7 +1197,7 @@ void func_8009811C_A70CC(void)
           }
           else
           {
-            cameraTransition->destination = &stageCameras[D_8014ED30_Label];
+            cameraTransition->destination = &stageCameras[D_8014ED30];
             D_8014ED2C[0] = 2;
           }
         }
@@ -1501,19 +1501,19 @@ void func_8009811C_A70CC(void)
         else
           if (1 == D_8014ED34)
         {
-          var_t3 = D_8014ED30_Select;
-          if ((var_t3 == 4) || (D_8013D2A6_14C256[(((temp_v0 = (currentLevel << 2) + currentLevel, (s32) ((((u32) temp_v0) << 2) + ((u32) temp_v0)))) + (var_t3 * 5)) + 5] == 0))
+          var_t3 = D_8014ED30;
+          if ((var_t3 == 4) || (D_8013D2D0_14C280.entries[((currentLevel * 5) + var_t3) - 4].unk8 == 0))
           {
             drawText(D_8014240C_1513BC, 0x80, 8, D_80142414_1513C4);
           }
           else
           {
-            drawText(D_80142424_1513D4, 0x80, 8, D_8014242C_1513DC, D_8014ED30_Label + 1);
+            drawText(D_80142424_1513D4, 0x80, 8, D_8014242C_1513DC, D_8014ED30 + 1);
           }
         }
         else
         {
-          drawText(D_80142434_1513E4, 0x80, 8, D_8014243C_1513EC, D_8014ED30_Label);
+          drawText(D_80142434_1513E4, 0x80, 8, D_8014243C_1513EC, D_8014ED30);
         }
       }
       else
@@ -1611,9 +1611,9 @@ void func_8009811C_A70CC(void)
 
           func_800966EC_A569C(NULL, selectedZone->unk0 * 256, selectedZone->unk1 * 256, selectedZone->unk2 * D_8014ED18_Marker, 1);
         }
-        if ((D_8013D528_14C4D8 != 0) && (D_8014ED1C > 0.0f))
+        if ((D_8013D528_14C4D8 != 0) && (D_8014ED1C_Label > 0.0f))
         {
-          temp_f0_3 = D_8014ED1C;
+          temp_f0_3 = D_8014ED1C_Label;
           D_8014ED1C = (temp_f22 < temp_f0_3) ? (temp_f0_3 - temp_f22) : (0.0);
           switch (D_8013D528_14C4D8->unk3)
           {
@@ -1638,10 +1638,10 @@ void func_8009811C_A70CC(void)
     {
       gDPPipeSync(D_8005BB2C++);
       gDPSetCombineMode(D_8005BB2C++, G_CC_SHADE, G_CC_SHADE);
-      var_s1 = 0xFF;
-      while (var_s1--)
+      var_a1 = 0xFF;
+      while (var_a1--)
       {
-        var_s0_4 = &alienInstances[var_s1];
+        var_s0_4 = &alienInstances[var_a1];
         if ((((var_s0_4->typeIndex >= 2) && (var_s0_4->hitPoints > 0)) && (var_s0_4->typeIndex != 0x1A)) && (var_s0_4->typeIndex != 0x18))
         {
           func_80095D4C_A4CFC(var_s0_4->unk0, var_s0_4->unk4, 0xE6, 0xF, 0xF);
@@ -1928,8 +1928,8 @@ void func_8009811C_A70CC(void)
         else
           if (D_8014ED34 == 1)
         {
-          var_t3 = D_8014ED30_Label;
-          if ((var_t3 == 4) || (D_8013D2A6_14C256[(((temp_v0 = (currentLevel << 2) + currentLevel, (s32) ((((u32) temp_v0) << 2) + ((u32) temp_v0)))) + (var_t3 * 5)) + 5] == 0))
+          var_t3 = D_8014ED30;
+          if ((var_t3 == 4) || (D_8013D2D0_14C280.entries[((currentLevel * 5) + var_t3) - 4].unk8 == 0))
           {
             temp_v1 = func_8000A2B8_AEB8(D_80142488_151438, 0) + 0x20;
           }
