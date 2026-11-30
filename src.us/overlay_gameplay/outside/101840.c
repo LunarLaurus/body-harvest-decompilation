@@ -1540,6 +1540,7 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	if (!absDistanceZ) {}
 	if (!delta) {}
 	if (D_8013FCD0_14EC80 != 0) {
+		if (!temp_f10 && !temp_f10 && !temp_f10) {}
 		var_f16 *= 2;
 		var_f2 *= 2;
 	}
@@ -1653,8 +1654,8 @@ void func_800F63D0_105380(s32 *arg0, s32 *arg1, s32 *arg2, u8 arg3) {
 	temp_v0 = (s16)temp_f6;
 	D_8005BB34++;
 	temp_f6 = (s32)(direction.components[0] * var_f2);
-	temp_f6 = (s16)temp_v0;
 	temp_f8 = (s32)(direction.vector.y * var_f16);
+	temp_f6 = (s16)temp_v0;
 	temp_f10 = (s32)(direction.vector.z * var_f2);
 	D_8005BB34->v.ob[0] = new_var[0] + (initialProjectionX = (s16)rawWidth) + (temp_v0 * 3);
 	D_8005BB34->v.ob[1] = new_var[1] + temp_f8;
