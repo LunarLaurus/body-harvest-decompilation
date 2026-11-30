@@ -1180,9 +1180,8 @@ void func_8009811C_A70CC(void)
           interpolatedCamera.targetY = activeCamera->targetY;
           interpolatedCamera.targetZ = activeCamera->targetZ;
           D_8014ED34 = 0;
-          var_t3 = D_8014ED30_Select + 1;
           D_8014ED2D = D_8014ED2C[0];
-          D_8014ED30 = var_t3;
+          D_8014ED30 = D_8014ED30_Select + 1;
           cameraTransition->source = activeCamera;
           activeCamera = &interpolatedCamera;
           selectedZone = NULL;
@@ -1371,8 +1370,7 @@ void func_8009811C_A70CC(void)
       }
       else
       {
-        temp_v1 = (s16) ((s32) activeCamera->targetX);
-        D_8014ED04 = temp_v1 * 128;
+        D_8014ED04 = ((s16) ((s32) activeCamera->targetX)) * 128;
         D_8014ED08 = ((s16) ((s32) (-activeCamera->targetY))) * 128;
         mapFlags |= 0x20;
       }
