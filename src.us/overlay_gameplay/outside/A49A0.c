@@ -948,12 +948,25 @@ void func_80097E1C_A6DCC(OrbitCam *cam) {
 	model1 = D_8005BB30++; model1->words.w0 = 0x01020040; model1->words.w1 = K0_TO_PHYS(&D_80031160);
 }
 
+static f32 P_ED10;
+static f32 P_ED14;
+
 void func_8009811C_A70CC(void)
 {
   f32 temp_f0;
   f32 temp_f2;
+  static f32 P_ED18;
+  static f32 P_ED1C;
   static f32 D_8014ED20;
   static f32 D_8014ED24;
+  static f32 P_ED28;
+  static u8 P_ED2C;
+  static u8 P_ED2D;
+  static s16 P_ED2E;
+  static s16 P_ED30;
+  static s16 D_8014ED32;
+  static s32 D_8014ED34;
+  static s16 P_ED38;
   OrbitCam overviewCamera;
   OrbitCam playerCamera;
   OrbitCam stageMarkerCamera;
@@ -1084,7 +1097,7 @@ void func_8009811C_A70CC(void)
   D_8014ED30 = -1;
   D_8014ED1C = 0.0f;
   D_8014ED18 = 0.0f;
-  *(u32 *)&D_8014ED34 = 1;
+  D_8014ED34 = 1;
   D_8014ED2E = 0x3FFF;
   D_8014ED32 = 0;
   func_8000505C_5C5C();
@@ -1479,28 +1492,24 @@ void func_8009811C_A70CC(void)
     {
       if (D_8014ED34 == 1)
       {
-        temp_a1 = MAX(0, D_8014ED32 - 4);
+        D_8014ED32 = MAX(0, D_8014ED32 - 4);
       }
       else
       {
-        temp_a1 = MIN(0x3C, D_8014ED32 + 4);
+        D_8014ED32 = MIN(0x3C, D_8014ED32 + 4);
       }
-      if (((*(u32 *)&D_8014ED34 == 0) && (temp_a1 == 0x3C)) && ((D_8014ED2C == 2) || (D_8014ED2D == 2)))
+      if (((D_8014ED34 == 0) && (D_8014ED32 == 0x3C)) && ((D_8014ED2C == 2) || (D_8014ED2D == 2)))
       {
         D_8014ED34 = 1;
       }
       if (D_8014ED34 == 0)
       {
-        D_8014ED32 = temp_a1;
-        drawText(D_801423E4_151394, temp_a1 * 4);
+        drawText(D_801423E4_151394, D_8014ED32 * 4);
       }
       else
       {
-        D_8014ED32 = temp_a1;
-        drawText(D_801423E8_151398, temp_a1 * 4);
+        drawText(D_801423E8_151398, D_8014ED32 * 4);
       }
-      temp_a1++;
-      temp_a1--;
       if (((D_8014ED2D == 2) || (D_8014ED34 != 0)) && ((D_8014ED2C == 2) || ((D_8014ED2D == 2) && (D_8014ED34 == 0))))
       {
         drawText(D_801423EC_15139C, 0, 0xFF, 0xE1, 0xFF);
