@@ -1502,7 +1502,7 @@ void func_8009811C_A70CC(void)
           drawText(D_801423F4_1513A4, 0x80, 8, D_801423FC_1513AC);
         }
         else
-          if (D_8014ED34 == 1)
+          if (1 == D_8014ED34)
         {
           var_t3 = D_8014ED30_Select;
           if ((var_t3 == 4) || (D_8013D2A6_14C256[(((temp_v0 = (currentLevel << 2) + currentLevel, (s32) ((((u32) temp_v0) << 2) + ((u32) temp_v0)))) + (var_t3 * 5)) + 5] == 0))
