@@ -1763,6 +1763,7 @@ void func_8009811C_A70CC(void)
         D_8014ED24 = D_8014ED20;
         var_t0 = -1;
       }
+      D_8013D530_14C4E0 = var_t0;
       gDPPipeSync(D_8005BB2C++);
       gSPSetGeometryMode(D_8005BB2C++, G_ZBUFFER | G_SHADE | G_FOG | G_SHADING_SMOOTH);
       gSPClearGeometryMode(D_8005BB2C++, G_CULL_BOTH | G_LIGHTING);
@@ -1773,7 +1774,7 @@ void func_8009811C_A70CC(void)
       gSPFogFactor(D_8005BB2C++, 0x1900, 0xE800);
       gMoveWd(D_8005BB2C++, G_MW_LIGHTCOL, G_MWO_aLIGHT_1, -1U);
       gMoveWd(D_8005BB2C++, G_MW_LIGHTCOL, G_MWO_bLIGHT_1,
-          (D_8013D530_14C4E0 = var_t0, -1U));
+          -1U);
       gSPLightColor(D_8005BB2C++, LIGHT_2, 0x808080FF);
       gDPSetTextureLUT(D_8005BB2C++, G_TT_RGBA16);
       gDPSetAlphaCompare(D_8005BB2C++, G_AC_NONE);
