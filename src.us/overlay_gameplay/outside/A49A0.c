@@ -953,9 +953,9 @@ void func_8009811C_A70CC(void)
   static f32 P_ED1C;
   static f32 D_8014ED20;
   static f32 D_8014ED24;
-  static f32 D_8014ED28;
-  static u8 P_ED2C;
-  static u8 P_ED2D;
+  static f32 D_8014ED28[1];
+  static u8 D_8014ED2C[1];
+  static u8 D_8014ED2D;
   static s16 D_8014ED2E;
   static s16 P_ED30;
   static s16 D_8014ED32;
@@ -1090,8 +1090,8 @@ void func_8009811C_A70CC(void)
   D_8014ED10 = overviewCamera.targetY - temp_f0;
   D_8014ED14 = temp_f0 + overviewCamera.targetZ;
   D_8014ED2D = 1;
-  D_8014ED2C = 1;
-  D_8014ED28 = 0.0f;
+  D_8014ED2C[0] = 1;
+  D_8014ED28[0] = 0.0f;
   D_8014ED30 = -1;
   D_8014ED1C = 0.0f;
   D_8014ED18 = 0.0f;
@@ -1122,7 +1122,7 @@ void func_8009811C_A70CC(void)
     if (var_a1 == 1)
     {
       D_80052ACC = 1;
-      D_8014ED2C = 3;
+      D_8014ED2C[0] = 3;
       interpolatedCamera.distance = playerCamera.distance;
       interpolatedCamera.yaw = playerCamera.yaw;
       interpolatedCamera.pitch = playerCamera.pitch;
@@ -1153,7 +1153,7 @@ void func_8009811C_A70CC(void)
             mapLock.state = 0;
           }
         }
-        temp_v0 = D_8014ED2C;
+        temp_v0 = D_8014ED2C[0];
         if (temp_v0 == 3)
         {
           temp_a1 = (((f32) D_8014ED2E) / 16384) * 500.0;
@@ -1181,7 +1181,7 @@ void func_8009811C_A70CC(void)
           interpolatedCamera.targetZ = activeCamera->targetZ;
           D_8014ED34 = 0;
           var_t3 = D_8014ED30_Select + 1;
-          D_8014ED2D = D_8014ED2C;
+          D_8014ED2D = D_8014ED2C[0];
           D_8014ED30 = var_t3;
           cameraTransition->source = activeCamera;
           activeCamera = &interpolatedCamera;
@@ -1194,21 +1194,21 @@ void func_8009811C_A70CC(void)
           {
             D_8014ED30 = -1;
             cameraTransition->destination = &overviewCamera;
-            D_8014ED2C = 0;
+            D_8014ED2C[0] = 0;
           }
           else
           {
             cameraTransition->destination = &stageCameras[D_8014ED30_Label];
-            D_8014ED2C = 2;
+            D_8014ED2C[0] = 2;
           }
         }
         if (currentControllerStates->button & 0x10)
         {
-          var_a1 = D_8014ED2C;
+          var_a1 = D_8014ED2C[0];
         }
         else
         {
-          var_a1 = D_8014ED2C;
+          var_a1 = D_8014ED2C[0];
           if ((var_a1 == 0) || (var_a1 == 2))
           {
             sp2A0 = activeCamera->distance * 2;
@@ -1217,7 +1217,7 @@ void func_8009811C_A70CC(void)
             sp2C8 = ((f32) coss(activeCamera->yaw)) / 32768.0;
             temp_f0 = ((f32) sins(activeCamera->yaw)) / 32768.0;
             temp_f2 = activeCamera->targetX;
-            var_a1 = D_8014ED2C;
+            var_a1 = D_8014ED2C[0];
             proposed.x = temp_f2 - ((temp_f0 * sp2C0) - (sp2C8 * sp2BC));
             var_f12 = (sp2C8 * sp2C0) - (temp_f0 * sp2BC);
             proposed.y = activeCamera->targetY + var_f12;
@@ -1301,25 +1301,25 @@ void func_8009811C_A70CC(void)
           var_t3 = activeCamera->distance;
           activeCamera->distance = MAX(0x50, MIN(0x12C, var_t3));
         }
-        if ((isButtonNewlyPressed(0, 0x8000U) != 0) && (D_8014ED2C != 2))
+        if ((isButtonNewlyPressed(0, 0x8000U) != 0) && (D_8014ED2C[0] != 2))
         {
-          D_8014ED2D = D_8014ED2C;
-          if (D_8014ED2C == 1)
+          D_8014ED2D = D_8014ED2C[0];
+          if (D_8014ED2C[0] == 1)
           {
-            D_8014ED2C = 3;
+            D_8014ED2C[0] = 3;
           }
           else
-            if (D_8014ED2C == 0)
+            if (D_8014ED2C[0] == 0)
           {
-            D_8014ED2C = 1;
+            D_8014ED2C[0] = 1;
           }
           else
           {
-            D_8014ED2C = 0;
+            D_8014ED2C[0] = 0;
           }
           func_800153D8_15FD8(0xC3);
           interpolatedCamera.distance = activeCamera->distance;
-          temp_v0 = D_8014ED2C;
+          temp_v0 = D_8014ED2C[0];
           interpolatedCamera.yaw = activeCamera->yaw;
           interpolatedCamera.pitch = activeCamera->pitch;
           interpolatedCamera.targetX = activeCamera->targetX;
@@ -1363,7 +1363,7 @@ void func_8009811C_A70CC(void)
         }
       }
     }
-    if (((isButtonNewlyPressed(0, 0x10U) != 0) && (mapFlags & 4)) && (D_8014ED2C == 0))
+    if (((isButtonNewlyPressed(0, 0x10U) != 0) && (mapFlags & 4)) && (D_8014ED2C[0] == 0))
     {
       if (mapFlags & 0x20)
       {
@@ -1484,7 +1484,7 @@ void func_8009811C_A70CC(void)
       {
         D_8014ED32 = MIN(0x3C, D_8014ED32 + 4);
       }
-      if (((D_8014ED34 == 0) && (D_8014ED32 == 0x3C)) && ((D_8014ED2C == 2) || (D_8014ED2D == 2)))
+      if (((D_8014ED34 == 0) && (D_8014ED32 == 0x3C)) && ((D_8014ED2C[0] == 2) || (D_8014ED2D == 2)))
       {
         D_8014ED34 = 1;
       }
@@ -1496,7 +1496,7 @@ void func_8009811C_A70CC(void)
       {
         drawText(D_801423E8_151398, D_8014ED32 * 4);
       }
-      if (((D_8014ED2D == 2) || (D_8014ED34 != 0)) && ((D_8014ED2C == 2) || ((D_8014ED2D == 2) && (D_8014ED34 == 0))))
+      if (((D_8014ED2D == 2) || (D_8014ED34 != 0)) && ((D_8014ED2C[0] == 2) || ((D_8014ED2D == 2) && (D_8014ED34 == 0))))
       {
         drawText(D_801423EC_15139C, 0, 0xFF, 0xE1, 0xFF);
         if (D_8014ED30 == (-1))
@@ -1522,7 +1522,7 @@ void func_8009811C_A70CC(void)
         }
       }
       else
-        if ((D_8013D528_14C4D8 != 0) && ((D_8014ED1C > 0.0f) || (D_8014ED2C == 1)))
+        if ((D_8013D528_14C4D8 != 0) && ((D_8014ED1C > 0.0f) || (D_8014ED2C[0] == 1)))
       {
         switch (D_8013D528_14C4D8->unk3)
         {
@@ -1540,7 +1540,7 @@ void func_8009811C_A70CC(void)
 
         }
 
-        if (D_8014ED2C == 1)
+        if (D_8014ED2C[0] == 1)
         {
           drawText(D_80142450_151400, 0xFF);
         }
@@ -1814,14 +1814,14 @@ void func_8009811C_A70CC(void)
         }
       }
       temp_v0 = activeCamera->distance;
-      temp_t3 = D_8014ED2C;
+      temp_t3 = D_8014ED2C[0];
       if (temp_v0 >= 0x12C)
       {
-        D_8014ED28 = (D_8014ED28 < temp_f22) ? (0.0) : (D_8014ED28 - temp_f22);
+        D_8014ED28[0] = (D_8014ED28[0] < temp_f22) ? (0.0) : (D_8014ED28[0] - temp_f22);
       }
       if (temp_v0 < 0x12C)
       {
-        D_8014ED28 = MIN(1, D_8014ED28 + temp_f22);
+        D_8014ED28[0] = MIN(1, D_8014ED28[0] + temp_f22);
         if (!D_80142458_151408 && !D_80142458_151408 && !D_80142458_151408) {}
       }
       if ((temp_t3 == 1) || (D_8014ED2D == 1))
@@ -1901,13 +1901,13 @@ void func_8009811C_A70CC(void)
       gDPSetCombineMode(D_8005BB2C++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
       gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);
       gDPSetRenderMode(D_8005BB2C++, G_RM_AA_OPA_SURF, G_RM_AA_OPA_SURF2);
-      if (D_8014ED2C != 3)
+      if (D_8014ED2C[0] != 3)
       {
         func_800966EC_A569C(activeCamera, D_80052B34->unk0, D_80052B34->unk4, activeCamera->distance * 0.02, 4);
       }
       gDPSetTextureLUT(D_8005BB2C++, G_TT_NONE);
     }
-    if (D_8014ED2C == 3)
+    if (D_8014ED2C[0] == 3)
     {
       gDPLoadTextureBlock_4b(D_8005BB2C++, (u32) D_1010A80, 4, 32, 32, 0, 0 | 0x2, 0 | 0x2, 0, 0, 0, 0);
       gDPSetCombineLERP(D_8005BB2C++, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0, 0, 0, 0, PRIMITIVE, TEXEL0, 0, PRIMITIVE, 0);
@@ -1923,7 +1923,7 @@ void func_8009811C_A70CC(void)
     if (framesRemaining == 0)
     {
       gDPSetPrimColor(D_8005BB2C++, 0, 0, 0xA0, 0x00, 0xA0, 0xAA);
-      if (((D_8014ED2D == 2) || (D_8014ED34 != 0)) && ((D_8014ED2C == 2) || ((D_8014ED2D == 2) && (D_8014ED34 == 0))))
+      if (((D_8014ED2D == 2) || (D_8014ED34 != 0)) && ((D_8014ED2C[0] == 2) || ((D_8014ED2D == 2) && (D_8014ED34 == 0))))
       {
         if (D_8014ED30 == (-1))
         {
@@ -1969,11 +1969,11 @@ void func_8009811C_A70CC(void)
         {
           temp_t3 = 0;
         }
-        if (D_8014ED2C == 1)
+        if (D_8014ED2C[0] == 1)
         {
           temp_t3 = temp_v1;
         }
-        if ((D_8014ED1C > 0.0f) || (D_8014ED2C == 1))
+        if ((D_8014ED1C > 0.0f) || (D_8014ED2C[0] == 1))
         {
           if ((temp_v1 < temp_t3) || (temp_t3 == 0))
           {
@@ -2034,7 +2034,7 @@ void func_8009811C_A70CC(void)
     D_80052AD8++;
     if (isButtonNewlyPressed(0, 0x5000))
     {
-      if (D_8014ED2C == 3)
+      if (D_8014ED2C[0] == 3)
       {
         func_80018D58_19958();
       }
