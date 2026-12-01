@@ -1016,7 +1016,7 @@ void func_8009811C_A70CC(void)
     s32 state;
     u32 bits;
   } mapLock;
-  s32 var_s1;
+  s16 h1;
   s32 sp27C;
   s32 temp_a1;
   s32 var_t3;
@@ -1237,9 +1237,9 @@ void func_8009811C_A70CC(void)
               temp_v0 = ((MIN(var_t3, temp_t3) <= temp_f2) && (temp_f2 <= MAX(var_t3, temp_t3))) ? (1) : (0);
               if (temp_v0)
               {
-                temp_v1 = cameraBounds->unk2;
-                var_t0 = temp_v1 + cameraBounds->unk6;
-                sp2A0 = ((MIN(temp_v1, var_t0) <= activeCamera->targetY) && (activeCamera->targetY <= MAX(temp_v1, var_t0))) ? (1) : (0);
+                h1 = cameraBounds->unk2;
+                var_t0 = h1 + cameraBounds->unk6;
+                sp2A0 = ((MIN(h1, var_t0) <= activeCamera->targetY) && (activeCamera->targetY <= MAX(h1, var_t0))) ? (1) : (0);
                 if (sp2A0)
                 {
                   temp_v0 = ((MIN(var_t3, temp_t3) <= proposed.x) && (proposed.x <= MAX(var_t3, temp_t3))) ? (1) : (0);
@@ -1247,10 +1247,10 @@ void func_8009811C_A70CC(void)
                   {
                     activeCamera->targetX = proposed.x;
                     var_t0 = cameraBounds->unk6;
-                    temp_v1 = cameraBounds->unk2;
-                    var_t0 = temp_v1 + var_t0;
+                    h1 = cameraBounds->unk2;
+                    var_t0 = h1 + var_t0;
                   }
-                  temp_v0 = ((MIN(temp_v1, var_t0) <= sp2C8) && (sp2C8 <= MAX(temp_v1, var_t0))) ? (1) : (0);
+                  temp_v0 = ((MIN(h1, var_t0) <= sp2C8) && (sp2C8 <= MAX(h1, var_t0))) ? (1) : (0);
                   if (temp_v0)
                   {
                     activeCamera->targetY = sp2C8;
@@ -1422,9 +1422,9 @@ void func_8009811C_A70CC(void)
     }
     if ((revealFrame >= 0x20) && (revealFrame < 0x61))
     {
-      var_s1 = revealFrame - 0x20;
-      var_t0 = var_s1 >> 3;
-      temp_v1 = var_s1 & 7;
+      var_a1 = revealFrame - 0x20;
+      var_t0 = var_a1 >> 3;
+      temp_v1 = var_a1 & 7;
       var_t4 = 8;
       while (var_t4--)
       {
@@ -1662,12 +1662,12 @@ void func_8009811C_A70CC(void)
         }
       }
 
-      var_s1 = D_80158FD8;
-      if (var_s1--)
+      var_a1 = D_80158FD8;
+      if (var_a1--)
       {
         do
         {
-          temp_a1 = D_80158E80[var_s1];
+          temp_a1 = D_80158E80[var_a1];
           temp_a1 &= 0xFF;
           var_s0_4 = (AlienInstance *) &vehicleInstances[temp_a1];
           if ((D_80052B34 != ((VehicleInstance *) var_s0_4)) && ((currentLevel != LEVEL_GREECE) || (((VehicleInstance *) var_s0_4)->unk1A != 0x12)))
@@ -1675,7 +1675,7 @@ void func_8009811C_A70CC(void)
             func_80095D4C_A4CFC(((VehicleInstance *) var_s0_4)->unk0, ((VehicleInstance *) var_s0_4)->unk4, 0xF, 0xE6, 0xF);
           }
         }
-        while (var_s1--);
+        while (var_a1--);
       }
       if (framesRemaining < 0x32)
       {
@@ -1733,17 +1733,17 @@ void func_8009811C_A70CC(void)
     }
     if (framesRemaining < 0x32)
     {
-      var_s1 = D_80158FD8;
+      var_a1 = D_80158FD8;
       var_t3 = 0x7FFFFFFF;
       var_t0 = -1;
-      if (((activeCamera == (&overviewCamera)) && (activeCamera->distance < 0x12C)) && (var_s1 >= 2))
+      if (((activeCamera == (&overviewCamera)) && (activeCamera->distance < 0x12C)) && (var_a1 >= 2))
       {
         do
         {
-          temp_v0 = D_80158E80[var_s1 - 1];
+          temp_v0 = D_80158E80[var_a1 - 1];
           temp_a1 = vehicleInstances[temp_v0].unk4;
           temp_t3 = vehicleInstances[temp_v0].unk0;
-          var_s1 -= 1;
+          var_a1 -= 1;
           if (D_8021EA30[((((temp_a1 >> 8) + 0x80) >> 2) << 6) + (((temp_t3 >> 8) + 0x80) >> 2)] & 0xF0)
           {
             temp_f0 = (temp_a1 >> 7) + activeCamera->targetY;
@@ -1762,7 +1762,7 @@ void func_8009811C_A70CC(void)
             }
           }
         }
-        while (var_s1 >= 2);
+        while (var_a1 >= 2);
       }
       sp2A0 = activeCamera->distance;
       if (var_t0 != D_8013D530_14C4E0)
@@ -1972,10 +1972,10 @@ void func_8009811C_A70CC(void)
         }
         if (selectedZone != NULL)
         {
-          var_s1 = activeCamera->distance;
+          var_a1 = activeCamera->distance;
           temp_t3 = func_8000A2B8_AEB8(selectedZone->name, 0);
           temp_a1 = D_8014ED2C[0];
-          temp_t3 = temp_t3 + 0x20 + var_s1 * 0;
+          temp_t3 = temp_t3 + 0x20 + var_a1 * 0;
         }
         else
         {
